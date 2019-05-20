@@ -88,7 +88,7 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 
 ### Properties（属性，v5.0中加入）
 
-包含属性字段的控制包类型有：CONNECT、CONNACK、PUBLISH、PUBACK、PUBREC、PUBREL、PUBCOMP、SUBSCRIBE、SUBACK、UNSUBSCRIBE、UNSUBACK、DISCONNECT和AUTH。特别的，对于CONNECT类型的控制包，在Payload（负载）中也有可能包含属性字段。
+包含属性字段的控制包类型有：CONNECT、CONNACK、PUBLISH、PUBACK、PUBREC、PUBREL、PUBCOMP、SUBSCRIBE、SUBACK、UNSUBSCRIBE、UNSUBACK、DISCONNECT和AUTH。特别的，对于CONNECT类型的控制包，在Payload（负载）中的Will Properties（遗嘱属性）中也有可能包含相应的属性字段。
 
 1. Property Length
 
@@ -98,7 +98,13 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 
 每条属性包括属性标识符和相应的属性值，属性标识符使用Variable Byte Integer表示，但目前只定义了1个字节。
 
-
-
+|属性标识符|属性名称|值类型|控制包/遗嘱属性|
+|---|---|---|---|---|
+|0x01|Payload Format Indicator|Byte|PUBLISH, Will Properties|
+|0x02|Message Expiry Interval|Four Byte Integer|PUBLISH, Will Properties|
+|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
+|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
+|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
+|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
 
 
