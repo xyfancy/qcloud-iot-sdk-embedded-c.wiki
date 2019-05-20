@@ -99,12 +99,116 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 每条属性包括属性标识符和相应的属性值，属性标识符使用Variable Byte Integer表示，但目前只定义了1个字节。
 
 |属性标识符|属性名称|值类型|控制包/遗嘱属性|
-|---|---|---|---|---|
+|---|---|---|---|
 |0x01|Payload Format Indicator|Byte|PUBLISH, Will Properties|
 |0x02|Message Expiry Interval|Four Byte Integer|PUBLISH, Will Properties|
 |0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
-|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
-|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
-|0x03|Content Type|UTF-8 Encoded String|PUBLISH, Will Properties|
+|0x08|Response Topic|UTF-8 Encoded String|PUBLISH, Will Properties|
+|0x09|Correlation Data|Binary Data|PUBLISH, Will Properties|
+|0x0B|Subscription Identifier|Variable Byte Integer|PUBLISH, SUBSCRIBE|
+|0x11|Session Expiry Interval|Four Byte Integer|CONNECT, CONNACK, DISCONNECT|
+|0x12|Assigned Client Identifier|UTF-8 Encoded String|CONNACK|
+|0x13|Server Keep Alive|Two Byte Integer|CONNACK|
+|0x15|Authentication Method|UTF-8 Encoded String|CONNECT, CONNACK, AUTH|
+|0x16|Authentication Data|Binary Data|CONNECT, CONNACK, AUTH|
+|0x17|Request Problem Information|Byte|CONNECT|
+|0x18|Will Delay Interval|Four Byte Integer|Will Properties|
+|0x19|Request Response Information|Byte|CONNECT|
+|0x1A|Response Information|UTF-8 Encoded String|CONNACK|
+|0x1C|Server Reference|UTF-8 Encoded String|CONNACK, DISCONNECT|
+|0x1F|Reason String|UTF-8 Encoded String|CONNACK, PUBACK, PUBREC, PUBREL, PUBCOMP, SUBACK, UNSUBACK, DISCONNECT, AUTH|
+|0x21|Receive Maximum|Two Byte Integer|CONNECT, CONNACK|
+|0x22|Topic Alias Maximum|Two Byte Integer|CONNECT, CONNACK|
+|0x23|Topic Alias|Two Byte Integer|PUBLISH|
+|0x24|Maximum QoS|Byte|CONNACK|
+|0x25|Retain Available|Byte|CONNACK|
+|0x26|User Property|UTF-8 Encoded String|CONNECT, CONNACK, PUBLISH, Will Properties, PUBACK, PUBREC, PUBREL, PUBCOMP, SUBSCRIBE, SUBACK, UNSUBSCRIBE, UNSUBACK, DISCONNECT, AUTH|
+|0x27|Maximum Packet Size|Four Byte Integer|CONNECT, CONNACK|
+|0x28|Wildcard Subscription Available|Byte|CONNACK|
+|0x29|Subscription Identifier Available|Byte|CONNACK|
+|0x2A|Shared Subscription Available|Byte|CONNACK|
+
+## Payload（负载）
+
+负载并不是所有类型的MQTT控制包都包含的，特别的对于PUBLISH类型的控制包，表示为Application Message，即应用消息。
+
+|控制包类型|是否有负载|
+|---|---|
+|CONNECT|Required|
+|CONNACK|None|
+|PUBLISH|Optional|
+|PUBACK|None|
+|PUBREC|None|
+|PUBREL|None|
+|PUBCOMP|None|
+|SUBSCRIBE|Required|
+|SUBACK|Required|
+|UNSUBSCRIBE|Required|
+|UNSUBACK|Required（v3.1中为None）|
+|PINGREQ|None|
+|PINGRESP|None|
+|DISCONNECT|None|
+|AUTH（v5.0中加入，v3.1中无该项）|None|
+
+## Reason Code（v5.0中加入）
+
+Reason Code长度为1个字节，表明操作的结果，低于0x80表明成功操作，通常为0。
+
+CONNACK、PUBACK、PUBREC、PUBREL、PUBCOMP、DISCONNECT和AUTH类型的控制包包含一个Reason Code，位于可变头部。SUBACK和UNSUBACK类型的控制包包含一个或者多个Reason Code，位于Payload部分。
+
+|Reason Code|名称|控制包|
+|---|---|---|
+|0x00|Success|CONNACK, PUBACK, PUBREC, PUBREL, PUBCOMP, UNSUBACK, AUTH|
+|0x00|Normal disconnection|DISCONNECT|
+|0x00|Granted QoS 0|SUBACK|
+|0x01|Granted QoS 1|SUBACK|
+|0x02|Granted QoS 2|SUBACK|
+|0x04|Disconnect with Will Message|DISCONNECT|
+|0x10|No matching subscribers|PUBACK, PUBREC|
+|0x11|No subscription existed|UNSUBACK|
+|0x18|Continue authentication|AUTH|
+|0x19|Re-authenticate|AUTH|
+|0x80|Unspecified error|CONNACK, PUBACK, PUBREC, SUBACK, UNSUBACK, DISCONNECT|
+|0x81|Malformed Packet|CONNACK, DISCONNECT|
+|0x82|Protocol Error|CONNACK, DISCONNECT|
+|0x83|Implementation specific error|CONNACK, PUBACK, PUBREC, SUBACK, UNSUBACK, DISCONNECT|
+|0x84|Unsupported Protocol Version|CONNACK|
+|0x85|Client Identifier not valid|CONNACK|
+|0x86|Bad User Name or Password|CONNACK|
+|0x87|Not authorized|CONNACK, PUBACK, PUBREC, SUBACK, UNSUBACK, DISCONNECT|
+|0x88|Server unavailable|CONNACK|
+|0x89|Server busy|CONNACK, DISCONNECT|
+|0x8A|Banned|CONNACK|
+|0x8B|Server shutting down|DISCONNECT|
+|0x8C|Bad authentication method|CONNACK, DISCONNECT|
+|0x8D|Keep Alive timeout|DISCONNECT|
+|0x8E|Session taken over|DISCONNECT|
+|0x8F|Topic Filter invalid|SUBACK, UNSUBACK, DISCONNECT|
+|0x90|Topic Name invalid|CONNACK, PUBACK, PUBREC, DISCONNECT|
+|0x91|Packet Identifier in use|PUBACK, PUBREC, SUBACK, UNSUBACK|
+|0x92|Packet Identifier not found|PUBREL, PUBCOMP|
+|0x93|Receive Maximum exceeded|DISCONNECT|
+|0x94|Topic Alias invalid|DISCONNECT|
+|0x95|Packet too large|CONNACK, DISCONNECT|
+|0x96|Message rate too high|DISCONNECT|
+|0x97|Quota exceeded|CONNACK, PUBACK, PUBREC, SUBACK, DISCONNECT|
+|0x98|Administrative action|DISCONNECT|
+|0x99|Payload format invalid|CONNACK, PUBACK, PUBREC, DISCONNECT|
+|0x9A|Retain not supported|CONNACK, DISCONNECT|
+|0x9B|QoS not supported|CONNACK, DISCONNECT|
+|0x9C|Use another server|CONNACK, DISCONNECT|
+|0x9D|Server moved|CONNACK, DISCONNECT|
+|0x9E|Shared Subscriptions not supported|SUBACK, DISCONNECT|
+|0x9F|Connection rate exceeded|CONNACK, DISCONNECT|
+|0xA0|Maximum connect time|DISCONNECT|
+|0xA1|Subscription Identifiers not supported|SUBACK, DISCONNECT|
+|0xA2|Wildcard Subscriptions not supported|SUBACK, DISCONNECT|
+
+
+
+
+
+
+
 
 
