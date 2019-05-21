@@ -1,6 +1,6 @@
 ## MQTT控制包结构
 MQTT控制包包括三部分：固定头部、可变头部和消息体。
-![mqtt控制包结构](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/blob/master/docs/wiki/mqtt_structure.png)
+![mqtt控制包结构](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/blob/master/docs/wiki/MQTT_Control_Packet_Structure.png)
 
 ## Fixed Header（固定头部）
 ### MQTT Control Packet type（控制包类型）
