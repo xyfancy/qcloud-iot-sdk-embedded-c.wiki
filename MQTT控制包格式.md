@@ -1,5 +1,5 @@
 ## MQTT控制包结构
-MQTT控制包包括三部分：固定头部、可变头部和负载。
+MQTT控制包包括三部分：固定头部、可变头部和消息体。
 ![mqtt控制包结构](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/blob/master/docs/wiki/mqtt_structure.png)
 
 ## Fixed Header（固定头部）
@@ -88,7 +88,7 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 
 ### Properties（属性，v5.0中加入）
 
-包含属性字段的控制包类型有：CONNECT、CONNACK、PUBLISH、PUBACK、PUBREC、PUBREL、PUBCOMP、SUBSCRIBE、SUBACK、UNSUBSCRIBE、UNSUBACK、DISCONNECT和AUTH。特别的，对于CONNECT类型的控制包，在Payload（负载）中的Will Properties（遗嘱属性）中也有可能包含相应的属性字段。
+包含属性字段的控制包类型有：CONNECT、CONNACK、PUBLISH、PUBACK、PUBREC、PUBREL、PUBCOMP、SUBSCRIBE、SUBACK、UNSUBSCRIBE、UNSUBACK、DISCONNECT和AUTH。特别的，对于CONNECT类型的控制包，在Payload（消息体）中的Will Properties（遗嘱属性）中也有可能包含相应的属性字段。
 
 1. Property Length
 
@@ -128,11 +128,11 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 |0x29|Subscription Identifier Available|Byte|CONNACK|
 |0x2A|Shared Subscription Available|Byte|CONNACK|
 
-## Payload（负载）
+## Payload（消息体）
 
-负载并不是所有类型的MQTT控制包都包含的，特别的对于PUBLISH类型的控制包，表示为Application Message，即应用消息。
+消息体并不是所有类型的MQTT控制包都包含的，特别的对于PUBLISH类型的控制包，表示为Application Message，即应用消息。
 
-|控制包类型|是否有负载|
+|控制包类型|是否有消息体|
 |---|---|
 |CONNECT|Required|
 |CONNACK|None|
