@@ -7,5 +7,7 @@
     * [MQTT控制包格式](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/wiki/MQTT%E6%8E%A7%E5%88%B6%E5%8C%85%E6%A0%BC%E5%BC%8F)
     * MQTT控制包
         * [CONNECT](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/wiki/CONNECT)
+        * [CONNECT控制包解析流程](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/wiki/CONNECT%E6%8E%A7%E5%88%B6%E5%8C%85%E8%A7%A3%E6%9E%90%E6%B5%81%E7%A8%8B)
+
 
 
