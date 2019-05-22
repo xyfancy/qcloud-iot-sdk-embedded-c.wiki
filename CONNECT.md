@@ -43,7 +43,7 @@ Protocol Name + Protocol Version(ProTocol Level in v3.1) + Connect Flags + Keep 
 ## 消息体
 Client Identifier + Will Message(Will Properties + Will Topic + Will Payload) + User Name + Password
 
-* Client Identifier（Client ID）：UTF-8编码字符串，1~23字节（0字节服务器可做特殊处理），为0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ的任意组合。
+* Client Identifier（Client ID）：UTF-8编码字符串，1~23字节（0字节服务器可做特殊处理），为`0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`的任意组合。
 * Will Properties（v5.0中加入）：
     * Property Length：Value(Property Length) = Variable Byte Integer(NumOfByte(Property))。
     * Property：可能包含多个
