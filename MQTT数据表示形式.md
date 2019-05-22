@@ -20,7 +20,7 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 
 ## Binary Data
 
-16位二进制表示数据，0~65535。
+开始两个字节用Two Byte Integer表示字节个数，后面跟着相应个数的字节，总长度限制为0~65535。
 
 ## UTF-8 String Pair
 
