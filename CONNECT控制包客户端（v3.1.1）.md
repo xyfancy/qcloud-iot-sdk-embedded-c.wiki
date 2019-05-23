@@ -44,7 +44,7 @@ mqtt_write_uint_16(&ptr, options->keep_alive_interval);
 ```
 mqtt_write_utf8_string(&ptr, options->client_id);
 ```
-根据Connect Flags相应位判断是否存在User Name和Password字段，如果有则构造并写入。
+根据Connect Flags相应位判断是否存在User Name和Password字段，如果有则构造并写入。此处实现时，由于默认验证方式为sha1算法加密，所以Password为按照字符串形式写入，v3.1.1文档中Password为Binary Data。
 ```
     int username_len = strlen(options->client_id) + \
                        strlen(QCLOUD_IOT_DEVICE_SDK_APPID) + \
