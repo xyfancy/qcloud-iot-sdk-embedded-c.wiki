@@ -21,7 +21,7 @@ MQTT控制包包括三部分：固定头部、可变头部和消息体。
 |PINGREQ|12|C2S|PING request|
 |PINGRESP|13|S2C|PING response|
 |DISCONNECT|14|C2S or S2C（v5.0中加入）|Disconnect notification|
-|AUTH（v5.0中加入，v3.1中同Reserved）|15|C2S or S2C|Authentication exchange|
+|AUTH（v5.0中加入，v3.1.1中同Reserved）|15|C2S or S2C|Authentication exchange|
 
 注：C2S表示Client to Server；S2C表示Server to Client。
 
@@ -46,7 +46,7 @@ MQTT控制包包括三部分：固定头部、可变头部和消息体。
 |PINGREQ|Reserved|0|0|0|0|
 |PINGRESP|Reserved|0|0|0|0|
 |DISCONNECT|Reserved|0|0|0|0|
-|AUTH（v5.0中加入，v3.1中无该项）|Reserved|0|0|0|0|
+|AUTH（v5.0中加入，v3.1.1中无该项）|Reserved|0|0|0|0|
 
 标志为Reserved的Flags必须按照表中的值设置。
 
@@ -78,12 +78,12 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 |PINGREQ|NO|
 |PINGRESP|NO|
 |DISCONNECT|NO|
-|AUTH（v5.0中加入，v3.1中无该项）|NO|
+|AUTH（v5.0中加入，v3.1.1中无该项）|NO|
 
 包标识符使用包括有以下几个规定：
 * PUBLISH包当固定头部的QoS为0时，不能包含包标识符。
-* 客户端发送一个新的SUBSCRIBE、UNSUBSCRIBE或者PUBLISH（QoS>0）类型的控制包时，必须包含一个当前未使用（即未收到相应的回复，此处v5.0和v3.1在PUBLISH QoS==2的情况下有区别）的非0标识符。
-* 服务器发送一个新的PUBLISH（QoS>0）类型的控制包时，必须包含一个当前未使用（即未收到相应的回复，此处v5.0和v3.1在PUBLISH QoS==2的情况下有区别）的非0标识符。
+* 客户端发送一个新的SUBSCRIBE、UNSUBSCRIBE或者PUBLISH（QoS>0）类型的控制包时，必须包含一个当前未使用（即未收到相应的回复，此处v5.0和v3.1.1在PUBLISH QoS==2的情况下有区别）的非0标识符。
+* 服务器发送一个新的PUBLISH（QoS>0）类型的控制包时，必须包含一个当前未使用（即未收到相应的回复，此处v5.0和v3.1.1在PUBLISH QoS==2的情况下有区别）的非0标识符。
 * PUBACK、PUBREC、PUBCOMP类型的控制包需要和相应的PUBLISH类型的控制包包标识符一致；SUBACK、UNSUBACK类型的控制包需要分别和SUBSCIBE、UNSUBSCRIBE类型的控制包保持一致。
 
 ### Properties（属性，v5.0中加入）
@@ -144,11 +144,11 @@ Variable Byte Integer包含1到4个字节，每个字节加到0x7F向高字节�
 |SUBSCRIBE|Required|
 |SUBACK|Required|
 |UNSUBSCRIBE|Required|
-|UNSUBACK|Required（v3.1中为None）|
+|UNSUBACK|Required（v3.1.1中为None）|
 |PINGREQ|None|
 |PINGRESP|None|
 |DISCONNECT|None|
-|AUTH（v5.0中加入，v3.1中无该项）|None|
+|AUTH（v5.0中加入，v3.1.1中无该项）|None|
 
 ## Reason Code（v5.0中加入）
 
