@@ -15,17 +15,17 @@ CONNECT类型的MQTT控制包包括固定头部，可变头部和消息体。结
 Value(Remaining Length) = Variable Byte Integer(NumOfByte(Variable Header)+NumOfByte(Payload))。
 
 ## 可变头部
-Protocol Name + Protocol Version(ProTocol Level in v3.1) + Connect Flags + Keep Alive + Properties(Property length + Property)
+Protocol Name + Protocol Version(ProTocol Level in v3.1.1) + Connect Flags + Keep Alive + Properties(Property length + Property)
 
 * Protocol Name：0x00，0x00，0x4D，0x51，0x54，0x54。后4个字节是MQTT的UTF-8编码
-* Protocol Version（ProTocol Level in v3.1）：0x05（0x04 in v3.1）。
+* Protocol Version（ProTocol Level in v3.1.1）：0x05（0x04 in v3.1.1）。
 * Connect Flags： xxxxxxx0，最后一位为0，其余位从高到低依次如下：
     * User Name Flag：1表示Payload中包括User Name字段，0表示不包含。
     * Password Flag：1表示Payload中包括Password字段，0表示不包含。其中User Name Flag为0时，该项必为0。
     * Will Retain：1表示服务器发布时把Will Message当做retained message，0表示当做non-retained message。其中Will Flag为0时，该项必为0。
     * Will QoS：表明Will Message的服务质量，0x00-0x02。其中Will Flag为0时，该项必为0。
     * Will Flag：1表示包含Will Message（Will Properties+Will Topic+Will Payload），0表示不包含Will Message。
-    * Clean Start（Clean Session in v3.1）：1表示开启一次新的会话，0表示从已有会话中恢复。
+    * Clean Start（Clean Session in v3.1.1）：1表示开启一次新的会话，0表示从已有会话中恢复。
 * Keep Alive： Two Byte Integer，时间单位为秒，客户端与服务器信息沟通的最大时间间隔。
 * Properties（v5.0中加入）：
     * Property Length：Value(Property Length) = Variable Byte Integer(NumOfByte(Property))。
@@ -55,7 +55,7 @@ Client Identifier + Will Message(Will Properties + Will Topic + Will Payload) + 
         * Correlation Data： 相关数据。
         * User Property：用户属性，由用户自己定义。
 * Will Topic
-* Will Payload：用作遗嘱消息的消息体，在v3.1中叫做Will Message，表示形式为Binary Data，即开始两个字节表示字节个数，后面接着相应个数的字节。
+* Will Payload：用作遗嘱消息的消息体，在v3.1.1中叫做Will Message，表示形式为Binary Data，即开始两个字节表示字节个数，后面接着相应个数的字节。
 * User Name：用户名，可用作服务器验证。
 * Password：Binary Data。
  
