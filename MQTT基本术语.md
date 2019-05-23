@@ -79,7 +79,7 @@
 
 > The Server sends a copy of the Application Message to each Client that has a matching Subscription.（V3.1）
 
-在v3.1中服务器会发送应用消息的拷贝给所有匹配的客户端，然而在v5.0中由于共享订阅的提出，该描述不成立。
+在v3.1.1中服务器会发送应用消息的拷贝给所有匹配的客户端，然而在v5.0中由于共享订阅的提出，该描述不成立。
 
 ## Topic Filter（主题过滤器）
 > An expression contained in a Subscription to indicate an interest in one or more topics. A Topic Filter can include wildcard characters.
@@ -89,7 +89,7 @@
 ## MQTT Control Packet（MQTT控制包）
 >A packet of information that is sent across the Network Connection. The MQTT specification defines fifteen different types of MQTT Control Packet, for example the PUBLISH packet is used to convey Application Messages.
 
-v5.0中MQTT标准定义了15中不同类型的MQTT控制包，v3.1中少了AUTH类型（在v3.1中显示为保留）。
+v5.0中MQTT标准定义了15中不同类型的MQTT控制包，v3.1.1中少了AUTH类型（在v3.1.1中显示为保留）。
 
 ## Malformed Packet（畸形包，v5.0中加入）
 >A control packet that cannot be parsed according to this specification.
