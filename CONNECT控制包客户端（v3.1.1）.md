@@ -46,16 +46,19 @@ mqtt_write_utf8_string(&ptr, options->client_id);
 ```
 根据Connect Flags相应位判断是否存在User Name和Password字段，如果有则构造并写入。
 ```
-    int username_len = strlen(options->client_id) + strlen(QCLOUD_IOT_DEVICE_SDK_APPID) + MAX_CONN_ID_LEN + cur_timesec_len + 4;
+    int username_len = strlen(options->client_id) + \
+                       strlen(QCLOUD_IOT_DEVICE_SDK_APPID) + \
+                       MAX_CONN_ID_LEN + cur_timesec_len + 4;
     options->username = (char*)HAL_Malloc(username_len);
     get_next_conn_id(options->conn_id);
-    HAL_Snprintf(options->username, username_len, "%s;%s;%s;%ld", 
+    HAL_Snprintf(options->username, username_len, "%s;%s;%s;%ld", \
                  options->client_id, QCLOUD_IOT_DEVICE_SDK_APPID, options->conn_id, cur_timesec);
 
 #if defined(AUTH_WITH_NOTLS) && defined(AUTH_MODE_KEY)
     if (options->device_secret != NULL && options->username != NULL) {
     	 char sign[41]   = {0};
-    	 utils_hmac_sha1(options->username, strlen(options->username), sign, options->device_secret, options->device_secret_len);
+    	 utils_hmac_sha1(options->username, strlen(options->username), \
+                         sign, options->device_secret, options->device_secret_len);
     	 options->password = (char*) HAL_Malloc (51);
     	 if (options->password == NULL) IOT_FUNC_EXIT_RC(QCLOUD_ERR_INVAL);
 		 HAL_Snprintf(options->password, 51, "%s;hmacsha1", sign);
