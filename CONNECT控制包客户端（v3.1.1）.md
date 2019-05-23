@@ -1,4 +1,4 @@
-针对客户端如何构建CONNECT包，对qcloud-iot-sdk-embedded-c中的源代码[mqtt_client_connect.c](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/blob/master/src/mqtt/src/mqtt_client_connect.c)进行分析。
+针对客户端如何构建CONNECT包，对qcloud-iot-sdk-embedded-c中的源代码[mqtt_client_connect.c](https://github.com/xyfancy/qcloud-iot-sdk-embedded-c/blob/master/src/mqtt/src/mqtt_client_connect.c)相应部分进行理解。
 
 ## 固定头部
 1. 构造固定头部第一个字节，其中QoS设置为0即保证低4位为0。
