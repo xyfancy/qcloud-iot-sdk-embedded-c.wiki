@@ -89,7 +89,7 @@
 ## MQTT Control Packet（MQTT控制包）
 >A packet of information that is sent across the Network Connection. The MQTT specification defines fifteen different types of MQTT Control Packet, for example the PUBLISH packet is used to convey Application Messages.
 
-v5.0中MQTT标准定义了15中不同类型的MQTT控制包，v3.1.1中少了AUTH类型（在v3.1.1中显示为保留）。
+v5.0中MQTT标准定义了15种不同类型的MQTT控制包，v3.1.1中少了AUTH类型（在v3.1.1中显示为保留）。
 
 ## Malformed Packet（畸形包，v5.0中加入）
 >A control packet that cannot be parsed according to this specification.
